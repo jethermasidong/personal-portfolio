@@ -49,7 +49,7 @@ export default function Projects() {
         techStack: ["React", "Node JS", "Express", "PostgreSQL"], 
         image: "/projects/protekboto.png", 
         date: "Feb 2026", 
-        link: ""
+        link: "https://github.com/jethermasidong/onchain-voting-system-frontend"
     },
     {
       id: 6, 
@@ -59,7 +59,7 @@ export default function Projects() {
       techStack: ["NextJS", "Supabase"],
       image: "/projects/outimein.png",
       date: "May 2026",
-      link: ""
+      link: "https://github.com/jethermasidong/internship-tracker-nextjs"
     },
     {
       id: 7,

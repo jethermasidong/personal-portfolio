@@ -39,7 +39,7 @@ export default function Homepage() {
       <section id="home" className="flex flex-col justify-center min-h-[70vh] animate-page-in">
         <div className="flex flex-col items-center">
           <div className="flex flex-col md:flex-row justify-center items-center">
-            <img src="/profile.png" alt="Profile" className="px-2 py-2 w-75 h-82 md:h-102 md:w-95" />
+            <img src="/profile.png" alt="Profile" className="px-2 py-2 w-65 h-82 md:h-102 md:w-85 rounded-2xl" />
             <div className="flex flex-col p-5">
               <div className="text-5xl md:text-2xl font-display font-extrabold text-slate-900 mb-2 tracking-tight h-auto">
                 <div className="flex flex-col md:flex-row justify-between items-center p-5">
