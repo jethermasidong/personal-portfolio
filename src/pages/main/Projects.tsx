@@ -52,7 +52,16 @@ export default function Projects() {
         link: "https://github.com/jethermasidong/onchain-voting-system-frontend"
     },
     {
-      id: 6, 
+      id: 6,
+      title: "InPlate",
+      description: "Philippine Commodity Price & Inflation Analytics using AI for Data Extraction and Data Analytics for charts that track market volatility, price shifts, and inflation trends.",
+      techStack: ["React", "Typescript", "NodeJS", "Fastify", "PostgreSQL"],
+      image: "/projects/inplate.png",
+      date: "September 2026",
+      link: "https://github.com/jethermasidong/inplate-b"
+    },
+    {
+      id: 7, 
       title: "Outimein",
       description:
       "An Internship Tracker that will track students/trainees time in and time out.",
@@ -62,7 +71,7 @@ export default function Projects() {
       link: "https://github.com/jethermasidong/internship-tracker-nextjs"
     },
     {
-      id: 7,
+      id: 8,
       title: "Primal",
       description: "Web information system designed to seamlessly connect students with qualified tutors, streamlining the search and scheduling process.",
       techStack: ["PHP", "MySQL"],
@@ -71,22 +80,13 @@ export default function Projects() {
       link: "https://github.com/jethermasidong/tutoring-service-system"
     },
     {
-      id: 8,
+      id: 9,
       title: "Kwarta",
       description: "Simple. Smart. Secure. A Minimalist Budget Tracker for Everyday Life .",
       techStack: ["PHP", "Laravel", "MySQL"],
       image: "",
       date: "April 2026",
       link: "https://github.com/jethermasidong/finance-budget-tracker"
-    },
-    {
-      id: 9,
-      title: "InPlate",
-      description: "Philippine Commodity Price & Inflation Analytics",
-      techStack: ["React", "Typescript", "NodeJS", "Fastify", "PostgreSQL"],
-      image: "",
-      date: "September 2026",
-      link: "https://github.com/jethermasidong/inplate-b"
     }
   ];
 
