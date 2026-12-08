@@ -1,116 +1,139 @@
-import { useState } from "react";
-
-const imageModules = import.meta.glob('/src/assets/gallery/*.{png,jpg,jpeg,webp,PNG,JPG,JPEG}', { 
-  eager: true, 
-  query: '?url',
-  import: 'default' 
-});
 
 const IonIcon = 'ion-icon' as any;
 import GithubHeatmap from "../components/GithubHeatmap";
 import { Techstacks, Projects, experiencesData, Certifications } from "../data/portfolio.ts";
+import { useState } from "react";
 
 export default function Homepage() {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [currentIndex, setCurrentIndex] = useState(0);
 
-  const galleryItems = Object.keys(imageModules).map((path, index) => {
-    const imageUrl = imageModules[path] as string; 
-    return {
-      id: index + 1,
-      src: imageUrl,
-      alt: path.split('/').pop()?.split('.')[0] || `Gallery image ${index + 1}`
-    };
-  });
-
-  const nextSlide = () => {
-    if (galleryItems.length <= 5) return;
-    setCurrentIndex((prev) => (prev + 1) % galleryItems.length);
-  };
-
-  const prevSlide = () => {
-    if (galleryItems.length <= 5) return;
-    setCurrentIndex((prev) => (prev - 1 + galleryItems.length) % galleryItems.length);
-  };
-
+  const [selectedExpId, setSelectedExpId] = useState<string | number | null>(
+    experiencesData[0]?.id ?? null
+  );
+  const topThreeExperiences = experiencesData.slice(0, 3);
 
   return (
     <div className="flex flex-col gap-20">
       <section id="home" className="flex flex-col justify-center min-h-[70vh] animate-page-in">
-        <div className="flex flex-col items-center">
-          <div className="flex flex-col md:flex-row justify-center items-center">
-            <img src="/profile.png" alt="Profile" className="px-2 py-2 w-65 h-82 md:h-102 md:w-85 rounded-2xl" />
-            <div className="flex flex-col p-5">
-              <div className="text-5xl md:text-2xl font-display font-extrabold text-slate-900 mb-2 tracking-tight h-auto">
-                <div className="flex flex-col md:flex-row justify-between items-center p-5">
+        <div className="flex flex-col items-center w-full">
+          <div className="flex flex-col md:flex-row justify-center items-center md:items-stretch gap-6 w-full max-w-6xl">
+            
+            <img
+              src="/profile.png"
+              alt="Profile"
+              className="w-full max-w-xs h-80 md:w-72 md:h-96 object-cover rounded-2xl shrink-0"
+            />
+
+            <div className="flex flex-col justify-between p-4 md:p-5 flex-1">
+              <div className="font-display font-extrabold text-slate-900 mb-2 tracking-tight">
+                <div className="flex flex-col sm:flex-row justify-between items-center gap-2 pb-4">
                   <div className="flex flex-row justify-center items-center gap-1">
                     <h1 className="text-2xl dark:text-white">Jether Masidong</h1>
-                    <img src="verified.png" alt="Profile" className="w-4 h-4 mt-1" />
+                    <img src="verified.png" alt="Verified" className="w-4 h-4 mt-1" />
                   </div>
-                  <span className="text-blue-600 text-2xl dark:text-blue-300">Full-Stack Developer</span>
+                  <span className="text-blue-600 text-xl sm:text-2xl dark:text-blue-300">
+                    Full-Stack Developer
+                  </span>
                 </div>
-                <div className="p-5 max-w-xl md:w-157 mb-2 mx-auto flex flex-col items-center text-center">
+
+                <div className="py-2 max-w-xl flex flex-col items-start text-left">
                   <p className="text-slate-600 text-sm font-extralight tracking-wide dark:text-white">
-                    I am a Full-Stack Developer experienced in engineering robust web applications, scalable backend APIs, 
-                    and decentralized systems. I build data-driven platforms and AI-integrated tools using React, Vue, Node.js, 
+                    I am a Full-Stack Developer experienced in engineering robust web applications, scalable backend APIs,
+                    and decentralized systems. I build data-driven platforms and AI-integrated tools using React, Vue, Node.js,
                     and PostgreSQL to solve real-world operational challenges.
                   </p>
                   <p className="text-slate-600 text-sm font-extralight tracking-wide mt-3 dark:text-white">
-                    At present, I am learning more about emerging technologies 
-                    such as blockchain (Web3) and artificial intelligence (AI). I am particularly 
+                    At present, I am learning more about emerging technologies
+                    such as blockchain (Web3) and artificial intelligence (AI). I am particularly
                     interested in these fields because I want to expand my technical skills and explore
                     innovative solutions for real-world problems.
                   </p>
                 </div>
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:flex md:flex-row items-center gap-3 w-full">
-                <div className="flex flex-row items-center text-black border-black/20 border-b w-full md:w-fit px-3 md:px-5 py-2 gap-1 dark:border-white dark:text-white">
-                  <IonIcon name="pin-outline"></IonIcon>
-                  <span className="text-xs truncate">Baguio City, Philippines.</span>
+
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2 sm:gap-2.5 w-full mt-3">
+                <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-gray-200/80 bg-gray-50/70 text-gray-700 dark:border-slate-800 dark:bg-white/3 dark:text-slate-300">
+                  <IonIcon name="pin-outline" className="text-sm text-slate-400 dark:text-gray-300 shrink-0" />
+                  <span className="font-mono text-[11px] tracking-tight truncate">
+                    Baguio City, Philippines
+                  </span>
                 </div>
-                <div className="flex flex-row items-center text-black border-black/20 border-b w-full md:w-fit px-3 md:px-5 py-2 gap-1 dark:border-white dark:text-white">
-                  <IonIcon name="call-outline"></IonIcon>
-                  <span className="text-xs">09622635703</span>
-                </div>
-                <a 
-                  target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jethermasidong/"
-                  className="flex flex-row items-center border-b text-black border-blue-600 dark:border-blue-300 w-full md:w-fit px-3 md:px-5 py-2 transition ease-in-out duration-100 hover:scale-100 hover:-translate-y-1 gap-1 dark:text-white"
+
+                <a
+                  href="tel:09622635703"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200/80 text-slate-800 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-600/50 hover:text-blue-600 dark:border-slate-800 dark:text-slate-200 dark:hover:border-blue-300/50 dark:hover:text-blue-300"
                 >
-                  <IonIcon name="logo-linkedin"></IonIcon>
-                  <span className="text-xs">LinkedIn</span>
+                  <IonIcon name="call-outline" className="text-sm text-blue-600 dark:text-blue-300 shrink-0" />
+                  <span className="font-mono text-[11px] font-medium">09622635703</span>
+                  <span className="text-[11px] text-slate-400 dark:text-slate-500">&#8599;</span>
                 </a>
-                <a 
-                  href="/resume.pdf" 
-                  download="Jether Masidong - Resume.pdf"
-                  className="flex flex-row items-center border-b text-black border-blue-600 dark:border-blue-300 w-full md:w-fit px-3 md:px-5 py-2 transition ease-in-out duration-100 hover:scale-100 hover:-translate-y-1 gap-1 dark:text-white"
+
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  href="https://www.linkedin.com/in/jethermasidong/"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200/80 text-slate-800 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-600/50 hover:text-blue-600 dark:border-slate-800 dark:text-slate-200 dark:hover:border-blue-300/50 dark:hover:text-blue-300"
                 >
-                  <IonIcon name="document-text-outline"></IonIcon>
-                  <span className="text-xs">Download CV</span>
+                  <IonIcon name="logo-linkedin" className="text-sm text-blue-600 dark:text-blue-300 shrink-0" />
+                  <span className="font-mono text-[11px] font-medium">LinkedIn</span>
+                  <span className="text-[11px] text-slate-400 dark:text-slate-500">&#8599;</span>
+                </a>
+
+                <a
+                  href="mailto:jethermasidong05@gmail.com"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200/80 text-slate-800 transition-all duration-150 hover:-translate-y-0.5 hover:border-blue-600/50 hover:text-blue-600 dark:border-slate-800 dark:text-slate-200 dark:hover:border-blue-300/50 dark:hover:text-blue-300"
+                >
+                  <IonIcon name="mail-outline" className="text-sm text-blue-600 dark:text-blue-300 shrink-0" />
+                  <span className="font-mono text-[11px] font-medium">jethermasidong05@gmail.com</span>
+                  <span className="text-[11px] text-slate-400 dark:text-slate-500">&#8599;</span>
+                </a>
+
+                <a
+                  href="/resume.pdf"
+                  download="Jether Masidong - Resume.pdf"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border border-slate-900 bg-slate-900 text-white transition-all duration-150 hover:-translate-y-0.5 hover:bg-slate-800 dark:border-white dark:bg-white dark:text-black dark:hover:bg-slate-200"
+                >
+                  <IonIcon name="document-text-outline" className="text-sm shrink-0" />
+                  <span className="font-mono text-[11px] font-medium">Download CV</span>
+                  <span className="text-[11px] text-slate-400 dark:text-slate-500">&#8599;</span>
                 </a>
               </div>
             </div>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 border border-gray-300 p-4 mt-4 items-center shadow-sm w-full">
-            <div className="md:col-span-3 bg-white p-4 shadow-sm h-full flex flex-col justify-center dark:bg-black">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 mb-1 dark:text-blue-300">Education</span>
-              <h4 className="text-sm font-bold text-slate-900 leading-tight dark:text-white">Bachelor of Science in Information Technology</h4>
-              <p className="text-xs text-slate-600 mt-1 dark:text-white">University of the Cordilleras | 2023 – 2026</p>
+
+            <div className="relative flex flex-col justify-between p-4 w-full max-w-xs md:w-72 md:h-96 shrink-0">
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-px bg-linear-to-b from-transparent via-slate-300 to-transparent dark:via-slate-700" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-px bg-linear-to-b from-transparent via-slate-300 to-transparent dark:via-slate-700" />
+
+              <div className="flex flex-col justify-center py-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 mb-0.5 dark:text-blue-300">Education</span>
+                <h4 className="text-xs font-bold text-slate-900 leading-tight dark:text-white">Bachelor of Science in Information Technology</h4>
+                <p className="text-[11px] text-slate-600 mt-0.5 dark:text-slate-300">University of the Cordilleras</p>
+              </div>
+
+              <div className="h-px w-full bg-linear-to-r from-transparent via-slate-300 to-transparent dark:via-slate-700" />
+
+              <div className="flex flex-col justify-center py-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 mb-0.5 dark:text-blue-300">Recent Training</span>
+                <h4 className="text-xs font-bold text-slate-900 leading-tight dark:text-white">Data Analytics Level III</h4>
+                <p className="text-[11px] text-slate-600 mt-0.5 dark:text-slate-300">Blue Phenix Skills Training Center</p>
+              </div>
+
+              <div className="h-px w-full bg-linear-to-r from-transparent via-slate-300 to-transparent dark:via-slate-700" />
+
+              <div className="flex flex-col justify-center py-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 mb-0.5 dark:text-blue-300">Recent Certification</span>
+                <h4 className="text-xs font-bold text-slate-900 leading-tight dark:text-white">NCIII Web Development</h4>
+                <p className="text-[11px] text-slate-600 mt-0.5 dark:text-slate-300">TESDA Certification</p>
+              </div>
+
+              <div className="h-px w-full bg-linear-to-r from-transparent via-slate-300 to-transparent dark:via-slate-700" />
+
+              <div className="flex flex-col justify-center py-2">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 mb-0.5 dark:text-blue-300">Current Focus</span>
+                <h4 className="text-xs font-bold text-slate-900 leading-tight dark:text-white">Full Stack and AI Systems</h4>
+                <p className="text-[11px] text-slate-600 mt-0.5 dark:text-slate-300">Building scalable web apps & AI integrations</p>
+              </div>
             </div>
-            <div className="md:col-span-3 bg-white p-4 shadow-sm h-full flex flex-col justify-center dark:bg-black">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 mb-1 dark:text-blue-300">Recent Training</span>
-              <h4 className="text-sm font-bold text-slate-900 leading-tight dark:text-white">Data Analytics Level III</h4>
-              <p className="text-xs text-slate-600 mt-1 dark:text-white">Blue Phenix Skills Training Center | September 2026</p>
-            </div>
-            <div className="md:col-span-3 bg-white p-4 shadow-sm h-full flex flex-col justify-center dark:bg-black">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 mb-1 dark:text-blue-300">Recent Certification</span>
-              <h4 className="text-sm font-bold text-slate-900 leading-tight dark:text-white">NCIII Web Development</h4>
-              <p className="text-xs text-slate-600 mt-1 dark:text-white">TESDA | August 2026</p>
-            </div>
-            <div className="md:col-span-3 bg-white p-4 shadow-sm h-full flex flex-col justify-center dark:bg-black">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 mb-1 dark:text-blue-300">Current Focus</span>
-              <h4 className="text-sm font-bold text-slate-900 leading-tight dark:text-white">Full Stack and AI Systems</h4>
-              <p className="text-xs text-slate-600 mt-1 dark:text-white">Building scalable web apps & AI integrations</p>
-            </div>
+
           </div>
         </div>
       </section>
@@ -144,42 +167,62 @@ export default function Homepage() {
               ))}
             </div>
           </div>
-          <div className="lg:col-span-6 flex flex-col md:mt-11">
-            <div className="w-full">
-              <div className="flex flex-col p-5 grow dark:bg-black">
-                {experiencesData.map((exp, index) => {
-                  const isEven = index % 2 === 0; 
-                  const isLast = index === experiencesData.length - 1; 
+          <div className="lg:col-span-6 flex flex-col lg:mt-14">
+            <div className="relative w-full p-5 grow flex flex-col justify-between gap-5 perspective-[1100px]">
+              <div className="pointer-events-none absolute inset-y-0 left-0 w-px bg-linear-to-b from-transparent via-slate-300 to-transparent dark:via-slate-700" />
+              <div className="pointer-events-none absolute inset-y-0 right-0 w-px bg-linear-to-b from-transparent via-slate-300 to-transparent dark:via-slate-700" />
 
-                  return (
-                    <div key={exp.id} className="relative w-full pb-8">                 
-                      <div 
-                        className={`absolute top-0 w-full h-full border-slate-300 border-dotted ${
-                          isEven 
-                            ? 'border-l-2 border-b-2' 
-                            : 'border-r-2 border-b-2' 
-                        } ${isLast ? 'border-b-0' : ''}`}
-                      ></div>
+              {topThreeExperiences.map((exp, index) => {
+                const isLeft = index % 2 === 0;
+                const isSelected = selectedExpId === exp.id;
 
-                      <div className={`relative flex pt-10 ${isEven ? 'justify-start' : 'justify-end'}`}>
-                        <div 
-                          className={`absolute top-18 w-3 h-3 rounded-full border-2 bg-white dark:bg-black z-10 ${
-                            exp.current ? 'border-blue-600 dark:border-blue-300 shadow-[0_0_6px_rgba(37,99,235,0.4)]' : 'border-slate-300'
-                          } ${isEven ? '-left-1.5' : '-right-1.5'}`}
-                        ></div>
-
-                        <div className={`w-[70%] sm:w-[55%] bg-white dark:bg-black p-4 rounded-xl border border-slate-200 shadow-sm z-10 hover:shadow-xl transition-shadow ${
-                          isEven ? 'ml-6 text-left' : 'mr-6 text-right'
-                        }`}>
-                          <h3 className="text-sm font-bold text-slate-900 mb-0.5 dark:text-white">{exp.role}</h3>
-                          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-600 mb-2 dark:text-blue-300">{exp.date}</p>
-                          <p className="text-slate-600 text-xs leading-relaxed dark:text-white/50">{exp.description}</p>
+                return (
+                  <div
+                    key={exp.id}
+                    className={`flex w-full ${isLeft ? 'justify-start' : 'justify-end'}`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setSelectedExpId(exp.id)}
+                      className={`group relative w-[82%] sm:w-[72%] text-left rounded-xl p-4 border transition-all duration-300 transform-3d ${
+                        isLeft
+                          ? 'bg-white dark:bg-black border-slate-200 dark:border-gray-700 shadow-[6px_8px_0px_rgba(15,23,42,0.08)] dark:shadow-white/15 hover:-translate-y-1 hover:rotate-y-[4deg] hover:rotate-x-2'
+                          : 'bg-white dark:bg-black border-slate-200 dark:border-gray-700 shadow-[-6px_8px_0px_rgba(15,23,42,0.08)] dark:shadow-white/15 hover:-translate-y-1 hover:rotate-y-[-4deg] hover:rotate-x-2'
+                      } ${
+                        isSelected
+                          ? 'ring-1 ring-white dark:ring-gray-300 -translate-y-0.5'
+                          : ''
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <div className="flex items-center gap-2">
+                          <span className="font-mono text-[10px] font-bold tracking-widest text-slate-400 dark:text-slate-500">
+                            0{index + 1}
+                          </span>
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-300">
+                            {exp.date}
+                          </span>
                         </div>
+
+                        {exp.current && (
+                          <span className="inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-widest text-emerald-600 dark:text-emerald-300">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                            Current
+                          </span>
+                        )}
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
+
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-1.5 group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors">
+                        {exp.role}
+                      </h3>
+
+                      <p className="text-slate-600 dark:text-slate-300 text-xs leading-relaxed font-normal">
+                        {exp.description}
+                      </p>
+                    </button>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -191,7 +234,8 @@ export default function Homepage() {
             Featured Projects<span className="text-blue-600 dark:text-blue-300">.</span>
           </h2>
           <a href="/projects" className="text-sm text-blue-600 dark:text-blue-300 px-3 hover:text-blue-300 transition ease-in-out duration-100 hover:scale-100 hover:-translate-y-1">
-            All Projects &rarr;
+            All Projects
+            <span className="text-[18px] text-blue-400 dark:text-blue-600">&#8599;</span>
           </a>
         </div>
         
@@ -229,8 +273,9 @@ export default function Homepage() {
                       href={project.link} 
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs gap-1 border text-blue-600 dark:text-blue-300 rounded-md px-2 py-1 w-fit transition ease-in-out duration-100 hover:scale-100 hover:-translate-y-1">
-                      Check &rarr;
+                      className="text-xs gap-1 text-blue-600 dark:text-blue-300 px-2 py-1 w-fit transition ease-in-out duration-100 hover:scale-100 hover:-translate-y-1">
+                      Check
+                      <span className="text-[13px] text-slate-400 dark:text-slate-500">&#8599;</span>
                     </a>
                   </div>
                   
@@ -263,14 +308,15 @@ export default function Homepage() {
       </section>
 
 
-      <section id="certifications-gallery" className="min-h-[60vh] pt-10 pb-20">
+      <section id="certifications-gallery" className="min-h-[20vh] pt-10 pb-20">
         <div className="flex flex-col items-center justify-between w-full">
           <div className="flex flex-row items-center justify-between w-full mb-4">
             <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white border-b border-gray-300 mb-5">
               Certifications<span className="text-blue-600 dark:text-blue-300">.</span>
             </h2>
             <a href="/certifications" className="text-sm text-blue-600 dark:text-blue-300 px-3 hover:text-blue-300 transition ease-in-out duration-100 hover:scale-100 hover:-translate-y-1">
-              All Certifications &rarr;
+              All Certifications
+              <span className="text-[18px] text-blue-400 dark:text-blue-600">&#8599;</span>
             </a>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
@@ -302,138 +348,92 @@ export default function Homepage() {
                       Issued: {cert.date}
                     </p>
                     <a href={cert.link} className="text-xs text-blue-600 dark:text-blue-300 font-medium transition ease-in-out duration-100 hover:scale-100 hover:-translate-y-1 cursor-pointer">
-                      Verify &rarr;
+                      Verify 
+                      <span className="text-[13px] text-slate-400 dark:text-slate-500">&#8599;</span>
                     </a>
                   </div>
                 </div>
               </div>
             ))}
           </div>
-
-          <div className="flex flex-row items-center justify-between w-full mt-10 mb-8">
-            <h2 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white border-b border-gray-300">
-              Gallery<span className="text-blue-600 dark:text-blue-300">.</span>
-            </h2>
-            <div className="flex gap-2">
-              <button 
-                onClick={prevSlide}
-                className="p-2 rounded-full border border-blue-600 dark:border-blue-300 transition-transform duration-500 hover:scale-110 cursor-pointer"
-                aria-label="Previous slide"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 dark:text-white text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button 
-                onClick={nextSlide}
-                className="p-2 rounded-full border border-blue-600 dark:border-blue-300 transition-transform duration-500 hover:scale-110 cursor-pointer"
-                aria-label="Next slide"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 dark:text-white text-slate-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          {galleryItems.length === 0 ? (
-            <p className="text-slate-500 self-start">No images found in the gallery folder.</p>
-          ) : (
-            <div className="relative w-full overflow-hidden py-4">
-              <div className="flex items-center justify-center gap-4 transition-all duration-500 ease-in-out">
-                {[-2, -1, 0, 1, 2].map((offset) => {
-                  const itemIndex = (currentIndex + offset + galleryItems.length) % galleryItems.length;
-                  const item = galleryItems[itemIndex];
-                  
-                  return (
-                    <div 
-                      key={`${item.id}-${offset}`}
-                      onClick={() => {
-                        if (offset === 0) setSelectedImage(item.src);
-                        else if (offset > 0) nextSlide();
-                        else prevSlide();
-                      }}
-                      className={`relative aspect-square overflow-hidden rounded-2xl border border-slate-200 shadow-md bg-gray-100 cursor-pointer transition-all duration-500 ${
-                        offset === 0 
-                          ? 'w-1/3 md:w-1/4 z-20 scale-105 shadow-xl opacity-100 filter-none' 
-                          : Math.abs(offset) === 1
-                          ? 'w-1/4 md:w-1/5 z-10 opacity-75 blur-[1px] hover:blur-none'
-                          : 'w-1/5 md:w-1/6 z-0 opacity-40 blur-[3px] hidden md:block'
-                      }`}
-                    >
-                      <img 
-                        src={item.src} 
-                        alt={item.alt} 
-                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" 
-                      />
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
         </div>
       </section>
 
-      {selectedImage && (
-        <div 
-          className="fixed inset-0 z-100 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm transition-opacity"
-          onClick={() => setSelectedImage(null)}
-        >
-          <div className="relative max-w-5xl w-full flex flex-col items-center">
-            <button 
-              className="absolute -top-12 right-0 text-white/70 hover:text-white transition-colors flex items-center gap-2 cursor-pointer"
-              onClick={() => setSelectedImage(null)}
-            >
-              <span className="text-sm font-medium uppercase tracking-wider">Close</span>
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+      <section id="contact" className="py-16 w-full">
+        <div className="max-w-6xl mx-auto px-4 md:px-8">
+          <div className="h-px w-full bg-linear-to-r from-transparent via-gray-300 to-transparent dark:via-gray-800 mb-12" />
 
-            <img 
-              src={selectedImage} 
-              alt="Preview" 
-              className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl"
-              onClick={(e) => e.stopPropagation()} 
-            />
-          </div>
-        </div>
-      )}
-
-      <section id="contact" className="min-h-[10vh] py-12">
-        <div className="flex flex-col p-8 md:p-12 bg-white dark:bg-black w-full transition-colors">
-          <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-gray-200 dark:border-gray-800 pb-8 mb-4 gap-4">
-            <div>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-blue-600 dark:text-blue-300 mb-2 block">Get in Touch</span>
-              <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-10">
+            <div className="max-w-md">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-widest text-blue-600 dark:text-blue-300 mb-2 block">
+                Get in Touch
+              </span>
+              <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">
                 Jether Masidong<span className="text-blue-600 dark:text-blue-300">.</span>
               </h2>
-              <p className="text-sm text-slate-600 dark:text-gray-400 max-w-sm mt-2 mb-5">
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-3">
                 Open for full-stack development opportunities, collaborations, or discussing new ideas. Let's build something exceptional.
               </p>
             </div>
-            <div className="flex flex-col text-md text-black dark:text-white">
-              <div className="flex flex-row items-center gap-1">
-                <IonIcon name="mail-outline"></IonIcon>
-                <a target="_blank" rel="noopener noreferrer" href="mailto:jethermasidong05@gmail.com" className="hover:text-blue-600 transition ease-in-out duration-100 hover:scale-100 hover:-translate-y-1">Email &#8599; </a>
-              </div>
-              <div className="flex flex-row items-center gap-1">
-                <IonIcon name="logo-linkedin"></IonIcon>
-                <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/jethermasidong/" className="hover:text-blue-600 transition ease-in-out duration-100 hover:scale-100 hover:-translate-y-1">LinkedIn &#8599; </a>
-              </div>
-              <div className="flex flex-row items-center gap-1">
-                <IonIcon name="logo-github"></IonIcon>
-                <a target="_blank" rel="noopener noreferrer" href="https://github.com/jethermasidong" className="hover:text-blue-600 transition ease-in-out duration-100 hover:scale-100 hover:-translate-y-1">Github &#8599; </a>
-              </div>
-              <div className="flex flex-row items-center gap-1">
-                <IonIcon name="logo-facebook"></IonIcon>
-                <a target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/jetherjet.masidong" className="hover:text-blue-600 transition ease-in-out duration-100 hover:scale-100 hover:-translate-y-1">Facebook &#8599; </a>
-              </div>
+
+            <div className="grid grid-cols-2 sm:flex sm:flex-col gap-2.5 sm:items-end">
+              <a
+                href="mailto:jethermasidong05@gmail.com"
+                className="group inline-flex items-center gap-2 font-mono text-xs text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-300 transition-colors"
+              >
+                <IonIcon name="mail-outline" className="text-sm text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors" />
+                <span>Email</span>
+                <span className="text-[11px] text-gray-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  &#8599;
+                </span>
+              </a>
+
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.linkedin.com/in/jethermasidong/"
+                className="group inline-flex items-center gap-2 font-mono text-xs text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-300 transition-colors"
+              >
+                <IonIcon name="logo-linkedin" className="text-sm text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors" />
+                <span>LinkedIn</span>
+                <span className="text-[11px] text-gray-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  &#8599;
+                </span>
+              </a>
+
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://github.com/jethermasidong"
+                className="group inline-flex items-center gap-2 font-mono text-xs text-gray-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-300 transition-colors"
+              >
+                <IonIcon name="logo-github" className="text-sm text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors" />
+                <span>GitHub</span>
+                <span className="text-[11px] text-gray-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  &#8599;
+                </span>
+              </a>
+
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href="https://www.facebook.com/jetherjet.masidong"
+                className="group inline-flex items-center gap-2 font-mono text-xs text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-300 transition-colors"
+              >
+                <IonIcon name="logo-facebook" className="text-sm text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors" />
+                <span>Facebook</span>
+                <span className="text-[11px] text-gray-400 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                  &#8599;
+                </span>
+              </a>
             </div>
           </div>
-          <div className="justify-center flex flex-row text-sm italic">
-            <p>Copyright @2026. Jether Masidong</p>
+
+          <div className="h-px w-full bg-linear-to-r from-transparent via-gray-200 to-transparent dark:via-gray-800/80 mb-6" />
+
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-gray-400 dark:text-gray-500">
+            <p>&copy; 2026 Jether Masidong. All rights reserved.</p>
+            <p>Baguio City, Philippines</p>
           </div>
         </div>
       </section>

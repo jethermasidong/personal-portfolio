@@ -2,9 +2,10 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", sans-serif;
-  
-  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Geist Pixel Square", "Geist Mono", monospace;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
 }
 
 html {
